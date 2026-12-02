@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Maker</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Resume Maker</div>
+        <div class="topbar-mid"><span id="page-count" class="pill"></span></div>
+        <div class="topbar-actions">
+          <button id="undo-btn" class="btn ghost" disabled title="Undo (⌘Z)">Undo</button>
+          <button id="print-btn" class="btn primary">Download PDF</button>
+        </div>
+      </header>
+
+      <aside class="sidebar">
+        <nav class="tabs">
+          <button class="tab" data-tab="content">Content</button>
+          <button class="tab" data-tab="design">Design</button>
+          <button class="tab" data-tab="checks">Checks <span id="check-count" class="count"></span></button>
+        </nav>
+        <div id="panel" class="panel"></div>
+      </aside>
+
+      <main id="preview" class="preview">
+        <div id="page" class="page"></div>
+        <p class="preview-hint">Drag sections to reorder · click a section to edit it</p>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="import-input" accept="application/json,.json" hidden />
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

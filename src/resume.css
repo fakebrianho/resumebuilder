@@ -1,0 +1,207 @@
+/*
+ * Resume templates. Everything is sized in em off the page's base size,
+ * so "shrink to fit" (--scale) scales type and spacing together.
+ */
+
+.page {
+  --ink: #1c1b19;
+  --muted: #55524c;
+  --rule: #c8c4bb;
+  --accent: #1c1b19;
+  position: relative;
+  width: var(--w);
+  min-height: var(--h);
+  padding: var(--m);
+  background: #fff;
+  color: var(--ink);
+  font-size: calc(var(--pt, 10.5pt) * var(--scale, 1));
+  line-height: var(--lh, 1.42);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+.page a { color: inherit; text-decoration: none; }
+.page p { margin: 0; }
+
+/* header */
+.r-header { margin-bottom: 1.15em; }
+.r-name { margin: 0; font-size: 2.15em; line-height: 1.1; font-weight: 600; color: var(--accent); letter-spacing: -.005em; }
+.r-placeholder { color: #c9c5bd; }
+.r-headline { margin-top: .28em; font-size: 1.08em; color: var(--muted); }
+.r-contact { margin-top: .5em; display: flex; flex-wrap: wrap; font-size: .93em; color: var(--muted); }
+.r-contact span:not(:last-child)::after { content: '·'; margin: 0 .55em; color: #a8a49b; }
+
+/* sections */
+.r-sec { margin-top: 1.1em; break-inside: auto; }
+.r-col > .r-sec:first-child { margin-top: 0; }
+.r-title {
+  margin: 0 0 .55em;
+  font-size: .82em;
+  font-weight: 650;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  break-after: avoid;
+}
+.r-empty { color: #b9b5ac; font-style: italic; }
+
+/* entries */
+.r-entry { margin-bottom: .75em; break-inside: avoid; }
+.r-entry:last-child { margin-bottom: 0; }
+.r-entry.r-mini { margin-bottom: .3em; }
+.r-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2em; }
+.r-strong { font-weight: 600; }
+.r-muted { color: var(--muted); }
+.r-sub { color: var(--muted); }
+.r-date, .r-loc { white-space: nowrap; color: var(--muted); font-size: .95em; font-variant-numeric: tabular-nums; flex: none; }
+.r-proj-link { color: var(--muted); font-size: .95em; }
+.page ul { margin: .3em 0 0; padding-left: 1.1em; }
+.page li { margin: .14em 0; padding-left: .2em; }
+.page li::marker { color: #8d8980; }
+.r-text p + p, .r-text p + ul, .r-text ul + p { margin-top: .4em; }
+.r-inline { line-height: 1.55; }
+.r-sep { color: #a8a49b; }
+
+/* skills — layouts picked by resolveSkills() */
+.sk-inline { line-height: 1.55; }
+.sk-grouped { display: grid; grid-template-columns: max-content 1fr; column-gap: 1.1em; row-gap: .22em; }
+.sk-grouped .sk-label { font-weight: 600; }
+.page ul.sk-cols { list-style: none; padding: 0; margin: 0; display: grid; column-gap: 1.2em; row-gap: .15em; }
+.page ul.sk-cols li { margin: 0; padding: 0; }
+.sk-stacked .sk-group + .sk-group { margin-top: .5em; }
+.sk-stacked .sk-label { font-weight: 600; margin-bottom: .05em; }
+
+/* ===================== Classic ===================== */
+.tpl-classic { font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif; }
+.tpl-classic .r-header { text-align: center; margin-bottom: 1em; }
+.tpl-classic .r-name { font-weight: 400; font-size: 2.35em; letter-spacing: .01em; }
+.tpl-classic .r-headline { font-style: italic; }
+.tpl-classic .r-contact { justify-content: center; }
+.tpl-classic .r-title {
+  font-size: 1.02em;
+  font-weight: 600;
+  text-transform: none;
+  font-variant-caps: small-caps;
+  letter-spacing: .07em;
+  padding-bottom: .18em;
+  border-bottom: .6pt solid var(--accent);
+}
+.tpl-classic .r-org { font-style: italic; }
+.tpl-classic .r-sub { color: var(--ink); }
+
+/* ===================== Margin ===================== */
+.tpl-margin {
+  --label: 8.6em;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+.tpl-margin .r-header {
+  padding-bottom: 1em;
+  margin-bottom: 1.3em;
+  border-bottom: .6pt solid var(--rule);
+}
+.tpl-margin .r-name { font-size: 2.2em; font-weight: 700; letter-spacing: -.015em; }
+.tpl-margin .r-sec { display: grid; grid-template-columns: var(--label) 1fr; column-gap: 1.6em; margin-top: 1.35em; }
+.tpl-margin .r-title { margin: .18em 0 0; font-size: .76em; letter-spacing: .12em; line-height: 1.5; }
+.tpl-margin .r-org { font-weight: 500; }
+
+/* ===================== Two-column ===================== */
+.tpl-sidebar {
+  font-family: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+.tpl-sidebar .r-header { padding-bottom: 1em; margin-bottom: 1.4em; border-bottom: .6pt solid var(--rule); }
+.tpl-sidebar .r-name { font-family: Charter, Georgia, serif; font-weight: 400; font-size: 2.5em; letter-spacing: 0; }
+.tpl-sidebar .r-body.two { display: grid; grid-template-columns: 1fr 31%; column-gap: 1.8em; }
+.tpl-sidebar .r-side { border-left: .6pt solid var(--rule); padding-left: 1.5em; }
+.tpl-sidebar .r-side .r-line { display: block; }
+.tpl-sidebar .r-side .r-date, .tpl-sidebar .r-side .r-loc { display: block; font-size: .92em; }
+.tpl-sidebar .r-side .r-sub { display: block; }
+.tpl-sidebar .r-side .r-entry { margin-bottom: .65em; }
+.tpl-sidebar .r-side .r-lang { display: block; }
+.tpl-sidebar .r-side .r-inline .r-sep { display: none; }
+.tpl-sidebar .r-side .r-comma { display: none; }
+.tpl-sidebar .r-side .r-mini .r-org { display: block; color: var(--muted); }
+.tpl-sidebar .r-title { font-size: .78em; letter-spacing: .12em; }
+.tpl-sidebar .r-strong { font-weight: 600; }
+
+/* ===================== Plain ===================== */
+.tpl-plain { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; }
+.tpl-plain .r-name { font-size: 1.85em; font-weight: 700; }
+.tpl-plain .r-headline { color: var(--ink); }
+.tpl-plain .r-contact { color: var(--ink); }
+.tpl-plain .r-contact span:not(:last-child)::after { content: '|'; color: var(--muted); }
+.tpl-plain .r-title {
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: .03em;
+  padding-bottom: .12em;
+  border-bottom: 1px solid var(--accent);
+}
+.tpl-plain .r-sub, .tpl-plain .r-date, .tpl-plain .r-loc { color: var(--ink); }
+
+/* ===================== Open ===================== */
+/* Sans serif with room to breathe: bigger type, looser rhythm, light rules. */
+.tpl-open { font-family: Inter, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif; color: #222; }
+.tpl-open .r-header { margin-bottom: 1.45em; }
+.tpl-open .r-name { font-size: 2.3em; font-weight: 650; letter-spacing: -.02em; }
+.tpl-open .r-headline { margin-top: .2em; }
+.tpl-open .r-contact { margin-top: .7em; }
+.tpl-open .r-sec { margin-top: 1.4em; }
+.tpl-open .r-title { font-size: .8em; letter-spacing: .11em; margin-bottom: .75em; color: var(--accent); }
+.tpl-open .r-entry { margin-bottom: 1em; }
+.tpl-open .r-sub { margin-top: .05em; }
+.tpl-open li { margin: .22em 0; }
+.tpl-open ul { margin-top: .4em; }
+
+/* ===================== Ivy ===================== */
+/* Company first, title in italics under it; centered caps name; ruled headings. */
+.tpl-ivy { font-family: 'Times New Roman', Times, 'Liberation Serif', serif; }
+.tpl-ivy .r-header { text-align: center; margin-bottom: .9em; }
+.tpl-ivy .r-name { font-size: 1.9em; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.tpl-ivy .r-headline { color: var(--ink); }
+.tpl-ivy .r-contact { justify-content: center; color: var(--ink); }
+.tpl-ivy .r-contact span:not(:last-child)::after { content: '|'; color: var(--ink); margin: 0 .6em; }
+.tpl-ivy .r-sec { margin-top: .95em; }
+.tpl-ivy .r-title {
+  font-size: 1em; font-weight: 700; letter-spacing: .04em; color: var(--accent);
+  border-bottom: .75pt solid var(--accent); padding-bottom: .1em; margin-bottom: .45em;
+}
+.tpl-ivy .r-sub, .tpl-ivy .r-date, .tpl-ivy .r-loc { color: var(--ink); font-size: 1em; }
+.tpl-ivy .r-role { font-style: italic; }
+.tpl-ivy .r-org.r-strong { font-weight: 700; }
+.tpl-ivy li::marker { color: var(--ink); }
+
+/* ===================== Dateline ===================== */
+/* Dates get their own column; everything else aligns to the content column. */
+.tpl-dateline {
+  /* absolute lengths (not em) so headings, which use a smaller font, still line up with the text column */
+  --dc: calc(var(--pt) * var(--scale, 1) * 8.4);
+  --gap: calc(var(--pt) * var(--scale, 1) * 1.4);
+  font-family: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+.tpl-dateline .r-header { padding-left: calc(var(--dc) + var(--gap)); margin-bottom: 1.4em; }
+.tpl-dateline .r-name { font-size: 2.2em; font-weight: 650; letter-spacing: -.01em; }
+.tpl-dateline .r-sec { margin-top: 1.35em; }
+.tpl-dateline .r-title { padding-left: calc(var(--dc) + var(--gap)); margin-bottom: .6em; }
+.tpl-dateline .r-content > :not(.r-dated) { margin-left: calc(var(--dc) + var(--gap)); }
+.tpl-dateline .r-dated { display: grid; grid-template-columns: var(--dc) 1fr; column-gap: var(--gap); }
+.tpl-dateline .r-when { color: var(--muted); font-size: .88em; white-space: nowrap; padding-top: .1em; text-align: right; font-variant-numeric: tabular-nums; }
+.tpl-dateline .r-comma { color: var(--muted); }
+.tpl-dateline .r-org { color: var(--muted); }
+
+/* ===================== Split header ===================== */
+/* Name left, contact stacked right. Body stays a single clean column. */
+.tpl-split { font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif; }
+.tpl-split .r-header {
+  display: grid; grid-template-columns: 1fr auto; column-gap: 2em; align-items: end;
+  padding-bottom: .9em; margin-bottom: 1.3em; border-bottom: 1.5pt solid var(--accent);
+}
+.tpl-split .r-name { grid-column: 1; align-self: end; font-size: 2.4em; font-weight: 700; letter-spacing: -.02em; }
+.tpl-split .r-headline { grid-column: 1; align-self: start; }
+.tpl-split .r-contact {
+  grid-column: 2; grid-row: 1 / span 2;
+  flex-direction: column; align-items: flex-end; margin: 0; line-height: 1.45; text-align: right;
+}
+.tpl-split .r-contact span:not(:last-child)::after { content: none; }
+.tpl-split .r-sec { margin-top: 1.3em; }
+.tpl-split .r-title { color: var(--ink); font-size: .85em; }
